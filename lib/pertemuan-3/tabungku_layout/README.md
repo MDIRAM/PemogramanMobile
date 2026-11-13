@@ -5,11 +5,31 @@
 - Nama: **Muhamad Dika Ramadhan**
 - NIM: **20240801045**
 
-## Deskripsi
+## Implementasi
 
-Halaman ringkasan TabungKu dibuat menggunakan widget dasar Flutter. Halaman ini
-menampilkan kartu nama tabungan, saldo dan target, tiga ikon aksi ringkas, serta
-daftar tiga transaksi contoh. Data transaksi masih statis di dalam kode.
+Halaman pada `lib/main.dart` memenuhi rancangan berikut:
+
+- Menggunakan `Scaffold` dengan `AppBar` berjudul **Ringkasan Tabungan**.
+- Menampilkan satu `Card` berisi nama tabungan, saldo, target, dan progres yang
+  disusun menggunakan `Column` dan `Row`.
+- Menampilkan satu baris berisi tiga tombol atau ikon kategori: **Menabung**,
+  **Tarik**, dan **Riwayat**.
+- Menampilkan daftar sederhana berisi minimal tiga transaksi. Setiap transaksi
+  menampilkan judul, tanggal, dan nominal.
+- Mengatur jarak dan posisi menggunakan `Padding`, `Container`, `SizedBox`,
+  alignment, `mainAxisAlignment`, dan `crossAxisAlignment`.
+- Membungkus konten dengan layout responsif dan dapat digulir agar tidak overflow
+  pada layar ponsel potret maupun tablet.
+
+## Langkah Pengerjaan
+
+1. Membuat project Flutter bernama `tabungku_layout`.
+2. Membuat satu halaman `RingkasanPage` pada `lib/main.dart`.
+3. Menambahkan `Scaffold`, `AppBar`, kartu ringkasan, baris kategori, dan daftar
+   transaksi.
+4. Mengatur hierarki widget, jarak, perataan, dan ukuran elemen.
+5. Menguji layout pada ukuran layar ponsel dan tablet.
+6. Mengambil dua tangkapan layar hasil aplikasi untuk dokumentasi.
 
 ## Menjalankan aplikasi
 
