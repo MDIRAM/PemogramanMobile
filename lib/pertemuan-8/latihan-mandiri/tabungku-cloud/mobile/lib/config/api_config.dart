@@ -1,0 +1,9 @@
+/// Alamat bawaan emulator Android untuk mengakses localhost di laptop.
+/// Untuk iOS atau HP fisik, jalankan dengan --dart-define=API_URL=...
+const apiUrl = String.fromEnvironment(
+  'API_URL',
+  defaultValue: 'http://10.0.2.2:9000',
+);
+
+/// Batas waktu tunggu setiap permintaan ke server.
+const batasWaktu = Duration(seconds: 10);
