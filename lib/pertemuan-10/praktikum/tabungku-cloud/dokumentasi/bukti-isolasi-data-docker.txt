@@ -1,0 +1,121 @@
+=== BUKTI ISOLASI DATA PERTEMUAN 10 ===
+
+POST /auth/register
+HTTP 201
+{
+  "id": 1,
+  "nama": "Budi",
+  "email": "budi@contoh.id",
+  "target_harian": 20000
+}
+
+
+POST /auth/register
+HTTP 201
+{
+  "id": 2,
+  "nama": "Ani",
+  "email": "ani@contoh.id",
+  "target_harian": 20000
+}
+
+
+GET /kegiatan/1
+HTTP 200
+{
+  "judul": "Makan siang",
+  "tanggal": "2026-10-06",
+  "selesai": false,
+  "tipe": "pengeluaran",
+  "nominal": 15000,
+  "kategori": "Makan",
+  "id": 1,
+  "user_id": 1,
+  "created_at": "2026-12-13T22:34:45",
+  "updated_at": "2026-12-13T22:34:45"
+}
+
+
+GET /kegiatan
+HTTP 200
+[]
+
+
+GET /kegiatan/1
+HTTP 404
+{
+  "detail": "Kegiatan tidak ditemukan"
+}
+
+
+PATCH /kegiatan/1
+HTTP 404
+{
+  "detail": "Kegiatan tidak ditemukan"
+}
+
+
+DELETE /kegiatan/1
+HTTP 404
+{
+  "detail": "Kegiatan tidak ditemukan"
+}
+
+
+GET /kegiatan/1
+HTTP 200
+{
+  "judul": "Makan siang",
+  "tanggal": "2026-10-06",
+  "selesai": false,
+  "tipe": "pengeluaran",
+  "nominal": 15000,
+  "kategori": "Makan",
+  "id": 1,
+  "user_id": 1,
+  "created_at": "2026-12-13T22:34:45",
+  "updated_at": "2026-12-13T22:34:45"
+}
+
+=== REFRESH TOKEN ===
+access: sub=1 jenis=access umur=15 menit
+refresh: sub=1 jenis=refresh umur=10080 menit
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiamVuaXMiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNzYwODUsImV4cCI6MTc5NzE3Njk4NX0.eeG1TCwrENb1LspMDNePk770dOYKTJyw2sSmver-rcw",
+  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiamVuaXMiOiJyZWZyZXNoIiwiaWF0IjoxNzk3MTc2MDg1LCJleHAiOjE3OTc3ODA4ODV9.uc-0iXxqlbXWnjJOgqc74WELg8mqSe8rmXoDyY7wdfU",
+  "token_type": "bearer"
+}
+
+GET /users/me
+HTTP 200
+{
+  "id": 1,
+  "nama": "Budi",
+  "email": "budi@contoh.id",
+  "target_harian": 20000
+}
+
+
+GET /users/me
+HTTP 401
+{
+  "detail": "Token tidak valid atau sudah kedaluwarsa"
+}
+
+
+POST /auth/refresh
+HTTP 401
+{
+  "detail": "Refresh token tidak valid atau sudah kedaluwarsa"
+}
+
+
+POST /auth/refresh
+HTTP 200
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiamVuaXMiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNzYwODUsImV4cCI6MTc5NzE3Njk4NX0.eeG1TCwrENb1LspMDNePk770dOYKTJyw2sSmver-rcw",
+  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiamVuaXMiOiJyZWZyZXNoIiwiaWF0IjoxNzk3MTc2MDg1LCJleHAiOjE3OTc3ODA4ODV9.uc-0iXxqlbXWnjJOgqc74WELg8mqSe8rmXoDyY7wdfU",
+  "token_type": "bearer"
+}
+
+=== SELESAI ===

@@ -1,0 +1,37 @@
+/tmp/opencode/p9venv/lib/python3.15/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+OK  1a register Budi -> 201
+OK  1a respons tanpa password_hash
+OK  1b register email ganda -> Email sudah terdaftar
+OK  2a email tidak valid -> 422
+OK  2b password tanpa angka
+OK  2c password tanpa huruf
+OK  3 pesan login salah sama
+OK  4 GET /kegiatan tanpa token -> 401
+OK  5a login Budi -> 200
+OK  5b payload access -> sub=1 jenis=access
+OK  5c refresh token berjenis refresh
+OK  5d profil Budi -> {'id': 1, 'nama': 'Budi', 'email': 'budi@contoh.id', 'target_harian': 20000}
+OK  5e POST kegiatan Budi -> 201
+OK  5f user_id terisi -> 1
+OK  5g password Argon2 -> $argon2id$v=19$m=655
+OK  6a register Ani
+OK  6b Ani tidak melihat data Budi
+OK  7a Ani DELETE kegiatan Budi -> 404
+OK  7b data Budi tetap ada
+OK  7c Ani PATCH kegiatan Budi -> 404
+OK  8 token diubah -> 401
+OK  T1 refresh berhasil -> 200
+OK  T1a pasangan baru lengkap
+OK  T1b access baru berlaku
+OK  T2 refresh token ditolak sebagai access -> 401
+OK  T3 access token ditolak saat refresh -> 401
+OK  T4 refresh palsu ditolak -> 401
+OK  T5 refresh akun nonaktif -> 403
+OK  T5b access akun nonaktif -> 403
+OK  L1a password lama salah -> 400
+OK  L1b ganti password -> 204
+OK  L1c login lama gagal
+OK  L1d login baru berhasil
+
+SEMUA 33 PEMERIKSAAN PERTEMUAN 10 LULUS

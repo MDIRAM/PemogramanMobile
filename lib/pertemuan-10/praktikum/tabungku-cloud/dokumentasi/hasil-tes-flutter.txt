@@ -1,0 +1,27 @@
+00:00 +0: loading /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/health_service_test.dart
+00:00 +0: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/health_service_test.dart: cekServer membaca status dan waktu server
+00:00 +1: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/kegiatan_api_test.dart: Kegiatan JSON toJson mengirim boolean dan tanpa id
+00:00 +2: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/kegiatan_api_test.dart: Kegiatan JSON fromJson membaca respons API
+00:00 +3: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/kegiatan_api_test.dart: KegiatanApi daftar mengirim filter tanggal pada URL
+00:00 +4: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/kegiatan_api_test.dart: KegiatanApi tambah mengirim JSON tanpa id
+00:00 +5: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/kegiatan_api_test.dart: KegiatanApi setSelesai hanya mengirim field selesai
+00:00 +6: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/kegiatan_api_test.dart: KegiatanApi hapus menerima 204 tanpa isi
+00:00 +7: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/kegiatan_api_test.dart: KegiatanApi pesan 422 dibaca dari detail
+00:00 +8: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/laporan_api_test.dart: Ringkasan.fromJson membaca agregat laporan
+00:00 +9: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/auth_api_test.dart: login mengirim form dan menyimpan sesi
+00:00 +10: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/auth_api_test.dart: login mengirim form dan menyimpan sesi
+00:00 +11: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/auth_api_test.dart: login mengirim form dan menyimpan sesi
+00:00 +12: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/auth_api_test.dart: login mengirim form dan menyimpan sesi
+00:00 +13: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/auth_api_test.dart: login salah tidak menyimpan sesi
+00:00 +14: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/auth_api_test.dart: sesi dipulihkan dari storage
+00:00 +15: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/auth_api_test.dart: profil storage rusak menghapus sesi
+00:00 +16: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/auth_api_test.dart: hapusSesi mengosongkan memori dan storage
+00:00 +17: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/auth_api_test.dart: validasi password minimal satu huruf dan satu angka
+00:00 +18: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/api_client_test.dart: ApiClient menambahkan header Authorization
+00:00 +19: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/api_client_test.dart: 401 memicu refresh, menyimpan token, lalu mengulang sekali
+00:00 +20: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/api_client_test.dart: tiga request 401 bersamaan hanya memicu satu refresh
+00:00 +21: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/api_client_test.dart: refresh ditolak memanggil hapusSesi (auto-logout)
+00:00 +22: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/api_client_test.dart: server refresh tidak dapat dihubungi tidak logout
+00:00 +23: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/api_client_test.dart: 401 dari /auth/login tidak memicu refresh
+00:00 +24: /home/yorinobukangtao/development/PemogramanMobile/lib/pertemuan-10/praktikum/tabungku-cloud/mobile/test/api_client_test.dart: request hanya diulang sekali walau hasil ulang tetap 401
+00:00 +25: All tests passed!
