@@ -12,6 +12,7 @@ Map<String, dynamic> _jsonKegiatan({
   String judul = 'Makan siang',
   bool selesai = false,
   int nominal = 15000,
+  int? kategoriId = 1,
   String kategori = 'Makan',
 }) => {
   'id': id,
@@ -20,6 +21,7 @@ Map<String, dynamic> _jsonKegiatan({
   'selesai': selesai,
   'tipe': 'pengeluaran',
   'nominal': nominal,
+  'kategori_id': kategoriId,
   'kategori': kategori,
   'created_at': '2026-10-06T08:00:00',
   'updated_at': '2026-10-06T08:00:00',
@@ -33,15 +35,18 @@ void main() {
     selesai: false,
     tipe: Tipe.pengeluaran,
     nominal: 15000,
+    kategoriId: 1,
     kategori: 'Makan',
   );
 
   group('Kegiatan JSON', () {
-    test('toJson mengirim boolean dan tanpa id', () {
+    test('toJson mengirim kategori_id dan tanpa id', () {
       final json = kegiatan.toJson();
 
       expect(json['selesai'], isFalse);
       expect(json['tipe'], 'pengeluaran');
+      expect(json['kategori_id'], 1);
+      expect(json.containsKey('kategori'), isFalse);
       expect(json.containsKey('id'), isFalse);
     });
 
@@ -53,6 +58,8 @@ void main() {
       expect(hasil.selesai, isTrue);
       expect(hasil.tipe, Tipe.pengeluaran);
       expect(hasil.nominal, 15000);
+      expect(hasil.kategoriId, 1);
+      expect(hasil.kategori, 'Makan');
     });
   });
 

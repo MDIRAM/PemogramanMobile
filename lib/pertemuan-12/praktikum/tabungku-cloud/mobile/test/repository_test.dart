@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:tabungku/data/kegiatan_repository.dart';
+import 'package:tabungku/models/kategori.dart';
 import 'package:tabungku/models/kegiatan.dart';
 import 'package:tabungku/models/pengguna.dart';
 import 'package:tabungku/pages/beranda_page.dart';
@@ -48,6 +49,9 @@ class FakeRepository implements KegiatanRepository {
   ) async => [
     MapEntry(mulai, await ringkasan('')),
   ];
+
+  @override
+  Future<List<Kategori>> daftarKategori() async => kategoriBawaan;
 
   @override
   Future<void> tambah(Kegiatan k) async {

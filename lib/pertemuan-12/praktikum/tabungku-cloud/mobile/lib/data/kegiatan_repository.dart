@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 
 import '../config/api_config.dart';
+import '../models/kategori.dart';
 import '../models/kegiatan.dart';
+import '../services/kategori_api.dart';
 import '../services/kegiatan_api.dart';
 import '../services/laporan_api.dart';
 import '../utils/format.dart';
@@ -22,6 +24,9 @@ abstract class KegiatanRepository {
     DateTime sampai,
   );
 
+  /// Kategori pengeluaran aktif dari server (mode lokal memakai bawaan).
+  Future<List<Kategori>> daftarKategori();
+
   Future<void> tambah(Kegiatan k);
   Future<void> ubah(Kegiatan k);
   Future<void> setSelesai(Kegiatan k, bool selesai);
@@ -39,10 +44,15 @@ KegiatanRepository repo = modeData == 'lokal'
 class ApiKegiatanRepository implements KegiatanRepository {
   final KegiatanApi _kegiatan;
   final LaporanApi _laporan;
+  final KategoriApi _kategori;
 
-  ApiKegiatanRepository({KegiatanApi? kegiatan, LaporanApi? laporan})
-    : _kegiatan = kegiatan ?? KegiatanApi(),
-      _laporan = laporan ?? LaporanApi();
+  ApiKegiatanRepository({
+    KegiatanApi? kegiatan,
+    LaporanApi? laporan,
+    KategoriApi? kategori,
+  }) : _kegiatan = kegiatan ?? KegiatanApi(),
+       _laporan = laporan ?? LaporanApi(),
+       _kategori = kategori ?? KategoriApi();
 
   @override
   Future<List<Kegiatan>> pada(String tanggal) =>
@@ -67,6 +77,9 @@ class ApiKegiatanRepository implements KegiatanRepository {
         .map((h) => MapEntry(dariTanggal(h.tanggal), h.ringkasan))
         .toList();
   }
+
+  @override
+  Future<List<Kategori>> daftarKategori() => _kategori.daftar();
 
   @override
   Future<void> tambah(Kegiatan k) async {
@@ -131,6 +144,11 @@ class SqliteKegiatanRepository implements KegiatanRepository {
     }
     return hasil;
   }
+
+  /// Mode lokal tidak memanggil server: pakai lima kategori bawaan yang
+  /// id-nya sama dengan data awal migrasi 0003.
+  @override
+  Future<List<Kategori>> daftarKategori() async => kategoriBawaan;
 
   @override
   Future<void> tambah(Kegiatan k) async {

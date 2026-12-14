@@ -1,17 +1,25 @@
-# tabungku
+# TabungKu Mobile — Pertemuan 12
 
-A new Flutter project.
+Aplikasi Flutter TabungKu. Mulai Pertemuan 12, chip kategori pengeluaran
+diambil dari `GET /kategori`, bukan daftar tetap di kode.
 
-## Getting Started
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run                               # mode API
+flutter run --dart-define=MODE_DATA=lokal # mode SQLite lokal
+```
 
-This project is a starting point for a Flutter application.
+Berkas penting:
 
-A few resources to get you started if this is your first Flutter project:
+- `lib/models/kategori.dart` — model `Kategori` + `kategoriBawaan`;
+- `lib/services/kategori_api.dart` — `GET /kategori` lewat `CacheClient`;
+- `lib/data/kegiatan_repository.dart` — `daftarKategori()` pada kontrak dan
+  kedua implementasi;
+- `lib/pages/form_kegiatan_page.dart` — chip kategori dari `FutureBuilder`,
+  termasuk kategori lama yang sudah dinonaktifkan;
+- `test/form_kategori_test.dart` — tiga widget test kategori.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Dokumentasi lengkap ada di [`../README.md`](../README.md) dan laporan
+Pertemuan 12.

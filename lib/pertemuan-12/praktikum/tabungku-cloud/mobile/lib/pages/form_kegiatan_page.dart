@@ -1,20 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../data/kegiatan_repository.dart';
+import '../models/kategori.dart';
 import '../models/kegiatan.dart';
 import '../utils/format.dart';
 import '../widgets/galat_view.dart';
 
-const daftarKategoriPengeluaran = [
-  'Makan',
-  'Transport',
-  'Belajar',
-  'Hiburan',
-  'Lainnya',
-];
-
 /// Form tambah/ubah kegiatan. Bila simpan gagal, form tetap terbuka agar
-/// isian pengguna tidak hilang.
+/// isian pengguna tidak hilang. Chip kategori dimuat dari server sehingga
+/// kategori baru/nonaktif yang diatur admin langsung terlihat di sini.
 class FormKegiatanPage extends StatefulWidget {
   final Kegiatan? kegiatan;
 
@@ -29,7 +23,9 @@ class _FormKegiatanPageState extends State<FormKegiatanPage> {
   late final TextEditingController _judulCtrl;
   late final TextEditingController _nominalCtrl;
   late Tipe _tipe;
-  late String _kategori;
+  Kategori? _kategori;
+  late Future<List<Kategori>> _daftarKategori;
+  String? _galatKategori;
   bool _menyimpan = false;
 
   bool get _ubah => widget.kegiatan != null;
@@ -43,7 +39,12 @@ class _FormKegiatanPageState extends State<FormKegiatanPage> {
       text: k == null || k.nominal == 0 ? '' : '${k.nominal}',
     );
     _tipe = k?.tipe ?? Tipe.tanpa;
-    _kategori = k?.kategori ?? daftarKategoriPengeluaran.first;
+    // Kategori kegiatan lama dipakai sebagai pilihan awal; bila sudah
+    // dinonaktifkan admin, chip-nya tetap ditambahkan di FutureBuilder.
+    _kategori = (k != null && k.kategoriId != null && k.kategori != '-')
+        ? Kategori(id: k.kategoriId!, nama: k.kategori)
+        : null;
+    _daftarKategori = repo.daftarKategori();
   }
 
   @override
@@ -53,9 +54,18 @@ class _FormKegiatanPageState extends State<FormKegiatanPage> {
     super.dispose();
   }
 
+  void _muatKategori() {
+    setState(() => _daftarKategori = repo.daftarKategori());
+  }
+
   Future<void> _simpan() async {
     if (_menyimpan) return;
     if (!_formKey.currentState!.validate()) return;
+    if (_tipe == Tipe.pengeluaran && _kategori == null) {
+      // ChoiceChip bukan FormField, jadi validasi kategori dilakukan di sini.
+      setState(() => _galatKategori = 'Pilih kategori pengeluaran');
+      return;
+    }
 
     final k = Kegiatan(
       id: widget.kegiatan?.id,
@@ -64,9 +74,8 @@ class _FormKegiatanPageState extends State<FormKegiatanPage> {
       selesai: widget.kegiatan?.selesai ?? false,
       tipe: _tipe,
       nominal: _tipe == Tipe.tanpa ? 0 : int.parse(_nominalCtrl.text),
-      kategori: _tipe == Tipe.pengeluaran
-          ? _kategori
-          : (_tipe == Tipe.pemasukan ? '-' : '-'),
+      kategoriId: _tipe == Tipe.pengeluaran ? _kategori!.id : null,
+      kategori: _tipe == Tipe.pengeluaran ? _kategori!.nama : '-',
     );
 
     setState(() => _menyimpan = true);
@@ -84,6 +93,64 @@ class _FormKegiatanPageState extends State<FormKegiatanPage> {
     } finally {
       if (mounted) setState(() => _menyimpan = false);
     }
+  }
+
+  /// Chip kategori dibangun dari data server. Kategori lama yang sudah
+  /// dinonaktifkan tetap ditampilkan agar kegiatan lama dapat disimpan ulang.
+  Widget _pilihKategori() {
+    return FutureBuilder<List<Kategori>>(
+      future: _daftarKategori,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return TextButton.icon(
+            onPressed: _muatKategori,
+            icon: const Icon(Icons.refresh),
+            label: const Text('Gagal memuat kategori. Coba lagi'),
+          );
+        }
+        if (!snapshot.hasData) return const LinearProgressIndicator();
+        final daftar = [...snapshot.data!];
+        final dipilih = _kategori;
+        if (dipilih != null && !daftar.any((c) => c.id == dipilih.id)) {
+          daftar.add(dipilih);
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Kategori',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final c in daftar)
+                  ChoiceChip(
+                    label: Text(c.nama),
+                    selected: _kategori?.id == c.id,
+                    onSelected: (_) => setState(() {
+                      _kategori = c;
+                      _galatKategori = null;
+                    }),
+                  ),
+              ],
+            ),
+            if (_galatKategori != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  _galatKategori!,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -123,7 +190,10 @@ class _FormKegiatanPageState extends State<FormKegiatanPage> {
                     ),
                   )
                   .toList(),
-              onChanged: (v) => setState(() => _tipe = v!),
+              onChanged: (v) => setState(() {
+                _tipe = v!;
+                if (_tipe != Tipe.pengeluaran) _galatKategori = null;
+              }),
             ),
             if (perluNominal) ...[
               const SizedBox(height: 12),
@@ -142,19 +212,7 @@ class _FormKegiatanPageState extends State<FormKegiatanPage> {
             ],
             if (_tipe == Tipe.pengeluaran) ...[
               const SizedBox(height: 12),
-              DropdownButtonFormField<String>(
-                initialValue: _kategori,
-                decoration: const InputDecoration(
-                  labelText: 'Kategori',
-                  border: OutlineInputBorder(),
-                ),
-                items: daftarKategoriPengeluaran
-                    .map(
-                      (k) => DropdownMenuItem(value: k, child: Text(k)),
-                    )
-                    .toList(),
-                onChanged: (v) => setState(() => _kategori = v!),
-              ),
+              _pilihKategori(),
             ],
             const SizedBox(height: 24),
             FilledButton.icon(
